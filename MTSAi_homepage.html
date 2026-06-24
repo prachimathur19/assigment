@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTSAi — Congestion Management Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D2A4F;
+    --navy-dark: #071B34;
+    --blue: #1D4F91;
+    --teal: #1F7A8C;
+    --green: #2E8B57;
+    --bg: #F7F9FC;
+    --surface: #FFFFFF;
+    --text-primary: #111827;
+    --text-secondary: #5B6472;
+    --border: #E5E7EB;
+    --highlight: #EAF4FF;
+    --trust-bg: #F5FAF7;
+    --font-head: 'IBM Plex Sans', sans-serif;
+    --font-body: 'Source Sans 3', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .mts-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta {
+    background: var(--navy) !important;
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--navy-dark) !important; }
+
+  /* LAYOUT */
+  section { padding: 100px 40px; }
+  .container { max-width: 1160px; margin: 0 auto; }
+  .section-light { background: var(--bg); }
+  .section-white { background: var(--surface); }
+  .section-trust { background: var(--trust-bg); }
+
+  /* TYPOGRAPHY */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+    display: block;
+  }
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(38px, 4.5vw, 62px);
+    font-weight: 700;
+    color: var(--navy-dark);
+    line-height: 1.11;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 700;
+    color: var(--navy-dark);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  h3 {
+    font-family: var(--font-head);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  p { color: var(--text-secondary); line-height: 1.7; }
+  .subhead {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--teal);
+    margin: 18px 0 28px;
+    border-radius: 2px;
+  }
+  .divider-green { background: var(--green); }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-head);
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--navy-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    padding: 13px 27px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-head);
+    border: 1.5px solid var(--navy);
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { background: var(--highlight); transform: translateY(-1px); }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: box-shadow 0.25s, transform 0.2s;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(13,42,79,0.08); transform: translateY(-2px); }
+  .card-sm {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    transition: box-shadow 0.25s;
+  }
+  .card-sm:hover { box-shadow: 0 4px 16px rgba(13,42,79,0.07); }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .tag-blue { background: var(--highlight); color: var(--blue); }
+  .tag-teal { background: #E6F5F7; color: var(--teal); }
+  .tag-green { background: var(--trust-bg); color: var(--green); }
+  .tag-navy { background: #E8EEF6; color: var(--navy); }
+
+  /* ICON BOXES */
+  .icon-box {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--highlight);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    color: var(--blue);
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .icon-box-teal { background: #E6F5F7; color: var(--teal); }
+  .icon-box-green { background: var(--trust-bg); color: var(--green); }
+  .icon-box-navy { background: #E8EEF6; color: var(--navy); }
+
+  /* GRIDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+  /* HERO */
+  .hero-section {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 90px 40px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+  .hero-stats { margin-top: 40px; display: flex; gap: 40px; }
+  .hero-stat-num {
+    font-family: var(--font-head);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .hero-stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* ECOSYSTEM DIAGRAM */
+  .ecosystem-diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 24px rgba(13,42,79,0.07);
+  }
+  .eco-diagram-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .eco-node {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-head);
+    color: var(--navy);
+    text-align: center;
+    margin: 0 auto;
+    max-width: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .eco-node-highlight { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .eco-node-teal { background: #E6F5F7; border-color: #B3DCE3; color: var(--teal); }
+  .eco-node-green { background: var(--trust-bg); border-color: #C3DDD0; color: var(--green); }
+  .eco-node-dark { background: var(--navy-dark); border-color: var(--navy-dark); color: #fff; font-size: 12px; }
+  .eco-arrow { text-align: center; color: #C8CDD5; font-size: 18px; padding: 5px 0; line-height: 1; }
+  .eco-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .eco-split .eco-node { max-width: 100%; font-size: 12px; padding: 10px 10px; flex-direction: column; gap: 4px; }
+
+  /* FLOW STEPS */
+  .flow-row { display: flex; align-items: stretch; position: relative; }
+  .flow-spacer { width: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .flow-spacer-line {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+  }
+  .flow-spacer-line::after {
+    content: '';
+    position: absolute;
+    right: -1px; top: -4px;
+    width: 0; height: 0;
+    border-left: 7px solid var(--border);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+  .flow-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .flow-card:hover { box-shadow: 0 6px 24px rgba(13,42,79,0.09); transform: translateY(-2px); }
+  .flow-card-trust { background: var(--trust-bg); border-color: #C3DDD0; }
+  .flow-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 auto 10px;
+  }
+  .flow-num-blue { background: var(--blue); }
+  .flow-num-teal { background: var(--teal); }
+  .flow-num-green { background: var(--green); }
+  .flow-num-dark { background: var(--navy-dark); }
+
+  /* COMPARISON TABLE */
+  .compare-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table th {
+    padding: 14px 22px;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: left;
+  }
+  .th-label { background: transparent; color: var(--text-secondary); width: 26%; font-size: 12px; }
+  .th-trad { background: #F3F4F6; color: var(--text-secondary); width: 37%; }
+  .th-mts { background: var(--navy); color: #fff; width: 37%; }
+  .compare-table td { padding: 13px 22px; font-size: 14px; border-top: 1px solid var(--border); }
+  .check-yes { display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-weight: 500; }
+  .check-no { display: inline-flex; align-items: center; gap: 6px; color: #9CA3AF; }
+
+  /* REVENUE FLOW */
+  .revenue-flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .rev-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 30px;
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    text-align: center;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .rev-node-navy { background: var(--navy); border-color: var(--navy); color: #fff; min-width: 290px; }
+  .rev-node-teal { border-color: var(--teal); color: var(--teal); }
+  .rev-node-green { background: var(--trust-bg); border-color: #C3DDD0; color: var(--green); }
+  .rev-arrow {
+    width: 1px; height: 32px;
+    background: var(--border);
+    position: relative;
+    margin: 0 auto;
+  }
+  .rev-arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: -4px;
+    width: 0; height: 0;
+    border-top: 6px solid var(--border);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+  }
+  .rev-split {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+  .rev-split-node {
+    background: var(--highlight);
+    border: 1px solid #C3D9F0;
+    border-radius: 10px;
+    padding: 16px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-head);
+    color: var(--blue);
+    transition: background 0.2s;
+  }
+  .rev-split-node:hover { background: #D5EAFF; }
+  .rev-split-label { font-size: 11px; color: var(--text-secondary); margin-top: 4px; font-weight: 400; font-family: var(--font-body); }
+
+  /* TRUST CARDS */
+  .trust-card {
+    background: var(--surface);
+    border: 1px solid #D1EAE0;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: box-shadow 0.2s;
+  }
+  .trust-card:hover { box-shadow: 0 4px 20px rgba(46,139,87,0.08); }
+  .trust-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--trust-bg);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .trust-card h4 { font-family: var(--font-head); font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .trust-card p { font-size: 13px; }
+
+  /* APP MOCKUP */
+  .app-mockup {
+    background: var(--navy-dark);
+    border-radius: 28px;
+    padding: 9px;
+    max-width: 268px;
+    box-shadow: 0 20px 60px rgba(7,27,52,0.28);
+  }
+  .app-screen { background: var(--bg); border-radius: 21px; overflow: hidden; }
+  .app-header { background: var(--navy); padding: 20px 18px; }
+  .app-header-eyebrow { font-size: 10px; color: rgba(255,255,255,0.45); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; }
+  .app-header h4 { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .app-header p { font-size: 12px; color: rgba(255,255,255,0.55); }
+  .app-body { padding: 14px; }
+  .app-balance {
+    background: var(--highlight);
+    border: 1px solid #C3D9F0;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .app-balance-label { font-size: 10px; color: var(--blue); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .app-balance-amount { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: var(--navy); }
+  .app-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    background: var(--surface);
+    border-radius: 10px;
+    margin-bottom: 7px;
+    border: 1px solid var(--border);
+  }
+  .app-item-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--highlight);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .app-item-label { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .app-item-sub { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
+  .app-item-badge { margin-left: auto; font-size: 11px; color: var(--green); font-weight: 600; white-space: nowrap; }
+
+  /* NOT LIST */
+  .not-list-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--text-primary);
+  }
+  .not-list-item:last-child { border-bottom: none; }
+  .not-check {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--trust-bg);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* GOV / DATA CARDS */
+  .govcard {
+    background: var(--highlight);
+    border: 1px solid #C3D9F0;
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .datacard {
+    background: var(--trust-bg);
+    border: 1px solid #C3DDD0;
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .gov-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 8px;
+    border: 1px solid #C3D9F0;
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 500;
+    font-family: var(--font-head);
+    margin-bottom: 8px;
+  }
+  .gov-item:last-child { margin-bottom: 0; }
+  .data-item {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid #C3DDD0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+  .data-item:last-child { margin-bottom: 0; }
+  .data-item-title { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .data-item p { font-size: 13px; }
+  .gov-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .gov-header-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .gov-header-icon-blue { background: #C3D9F0; color: var(--navy); }
+  .gov-header-icon-green { background: #C3DDD0; color: var(--green); }
+  .gov-header-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--navy); }
+  .gov-header-sub { font-size: 13px; color: var(--blue); }
+  .gov-header-sub-green { color: var(--green); }
+
+  /* EVALUATION */
+  .eval-row { display: flex; align-items: stretch; gap: 0; }
+  .eval-stage {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s;
+  }
+  .eval-stage:hover { box-shadow: 0 6px 24px rgba(13,42,79,0.08); }
+  .eval-stage-highlight { background: var(--highlight); border-color: #C3D9F0; }
+  .eval-stage-trust { background: var(--trust-bg); border-color: #C3DDD0; }
+  .stage-num { font-family: var(--font-head); font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+  .stage-num-green { color: var(--green); }
+  .eval-arrow { display: flex; align-items: center; padding-top: 28px; flex-shrink: 0; width: 44px; justify-content: center; }
+  .eval-arrow-line {
+    width: 36px; height: 1px;
+    background: var(--border);
+    position: relative;
+  }
+  .eval-arrow-line::after {
+    content: '';
+    position: absolute;
+    right: -1px; top: -4px;
+    width: 0; height: 0;
+    border-left: 8px solid var(--border);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+  .decision-box {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+  .decision-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .decision-q {
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 500;
+    background: var(--highlight);
+    border-radius: 8px;
+    padding: 9px 12px;
+    border: 1px solid #C3D9F0;
+  }
+  .decision-q-white { background: var(--surface); }
+  .decision-q-trust { background: var(--surface); border-color: #C3DDD0; }
+
+  /* COMPLIANCE */
+  .compliance-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: box-shadow 0.2s;
+  }
+  .compliance-card:hover { box-shadow: 0 4px 16px rgba(13,42,79,0.07); }
+  .compliance-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--highlight);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .compliance-icon-green { background: var(--trust-bg); color: var(--green); }
+  .compliance-icon-navy { background: #E8EEF6; color: var(--navy); }
+  .compliance-card h4 { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+  .compliance-card p { font-size: 13px; }
+
+  /* AUDIENCE */
+  .audience-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .audience-card:hover { box-shadow: 0 8px 28px rgba(13,42,79,0.09); transform: translateY(-2px); }
+  .audience-cta {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .audience-cta:hover { gap: 10px; }
+
+  /* FINAL CTA */
+  .footer-cta {
+    padding: 100px 40px;
+    background: var(--navy-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .footer-cta .container { position: relative; text-align: center; }
+  .footer-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 20px; display: block; }
+  .footer-h2 { font-family: var(--font-head); font-size: clamp(26px, 3.2vw, 42px); font-weight: 700; color: #fff; max-width: 680px; margin: 0 auto 20px; line-height: 1.2; }
+  .footer-sub { max-width: 520px; margin: 0 auto 44px; color: rgba(255,255,255,0.5); font-size: 17px; line-height: 1.65; }
+  .footer-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-footer-primary {
+    background: #fff;
+    color: var(--navy-dark);
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: var(--font-head);
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-footer-primary:hover { background: #EAF4FF; transform: translateY(-1px); }
+  .btn-footer-secondary {
+    background: transparent;
+    color: #fff;
+    padding: 13px 27px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-head);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-footer-secondary:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-1px); }
+  .btn-footer-tertiary {
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    padding: 13px 27px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-head);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-footer-tertiary:hover { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.85); }
+  .footer-bar {
+    margin-top: 60px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-logo { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: rgba(255,255,255,0.75); }
+  .footer-logo span { color: rgba(31,122,140,0.9); }
+  .footer-meta { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+  /* STAT DISPLAY */
+  .stat-large { font-family: var(--font-head); font-size: 76px; font-weight: 700; color: #fff; line-height: 1; }
+  .stat-desc { font-family: var(--font-head); font-size: 22px; font-weight: 600; color: rgba(255,255,255,0.85); margin-top: 12px; line-height: 1.3; }
+  .stat-note { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+
+  /* CAPACITY VIZ */
+  .capacity-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+  .capacity-row { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+  .capacity-block {
+    flex: 1;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .capacity-block-today { background: var(--bg); border: 1px solid var(--border); }
+  .capacity-block-potential { background: var(--trust-bg); border: 1px solid #C3DDD0; }
+  .capacity-icon { font-size: 32px; margin-bottom: 6px; line-height: 1; }
+  .capacity-num { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: var(--navy); }
+  .capacity-num-green { color: var(--green); }
+  .capacity-label { font-size: 12px; margin-top: 3px; }
+
+  /* SECTION DIVIDER */
+  .section-spacer { height: 1px; background: var(--border); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeInUp 0.55s ease forwards; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .ecosystem-diagram { max-width: 400px; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .rev-split { grid-template-columns: repeat(2,1fr); }
+    .eval-row { flex-direction: column; gap: 16px; }
+    .eval-arrow { display: none; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 64px 20px; }
+    .mts-nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero-section { padding: 60px 20px 72px; }
+    .grid-2, .grid-3, .grid-6 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr; }
+    .flow-row { flex-direction: column; gap: 12px; }
+    .flow-spacer { display: none; }
+    .footer-cta { padding: 72px 20px; }
+    .footer-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+    .rev-split { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="mts-nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="MTSAi home">MTS<span>Ai</span></a>
+  <ul class="nav-links">
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#governance">Governance</a></li>
+    <li><a href="#equity">Equity</a></li>
+    <li><a href="#for-cities">For Cities</a></li>
+    <li><a href="#briefing" class="nav-cta">Request Briefing</a></li>
+  </ul>
+</nav>
+
+<!-- SECTION 1: HERO -->
+<div class="hero-section" id="platform">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Congestion Management Platform</span>
+      <h1>Congestion Pricing Cities Can Defend.<br>Rewards Citizens Can See.</h1>
+      <p class="subhead">MTSAi helps governments evaluate congestion-management programs that combine city-controlled pricing, public revenue opportunities, citizen rewards, and transparent governance.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#briefing" class="btn-primary">Request Government Briefing</a>
+        <a href="#how-it-works" class="btn-secondary">Review Platform Architecture</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">Government-controlled policy</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">India-hosted</div>
+          <div class="hero-stat-label">Data remains within jurisdiction</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">Open</div>
+          <div class="hero-stat-label">Audit trails &amp; public reporting</div>
+        </div>
+      </div>
+    </div>
+    <div class="ecosystem-diagram" aria-label="MTSAi operating model diagram">
+      <div class="eco-diagram-label">Operating Model</div>
+      <div class="eco-node">
+        <i class="ti ti-building-community" aria-hidden="true"></i> Government Policy
+      </div>
+      <div class="eco-arrow" aria-hidden="true">↓</div>
+      <div class="eco-node eco-node-highlight">
+        <i class="ti ti-layers-intersect" aria-hidden="true"></i> MTSAi Platform
+      </div>
+      <div class="eco-arrow" aria-hidden="true">↓</div>
+      <div class="eco-node">
+        <i class="ti ti-device-mobile" aria-hidden="true"></i> City App
+      </div>
+      <div class="eco-arrow" aria-hidden="true">↓</div>
+      <div class="eco-node eco-node-teal">
+        <i class="ti ti-coins" aria-hidden="true"></i> Revenue Generation
+      </div>
+      <div class="eco-arrow" aria-hidden="true">↓</div>
+      <div class="eco-split">
+        <div class="eco-node eco-node-green">
+          <i class="ti ti-award" aria-hidden="true" style="font-size:16px;"></i>
+          Citizen Rewards
+        </div>
+        <div class="eco-node eco-node-green">
+          <i class="ti ti-bus" aria-hidden="true" style="font-size:16px;"></i>
+          Public Mobility Funding
+        </div>
+      </div>
+      <div class="eco-arrow" aria-hidden="true">↓</div>
+      <div class="eco-node eco-node-dark">
+        <i class="ti ti-heart-handshake" aria-hidden="true"></i> Public Trust
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: WHAT MTSAi DOES -->
+<section class="section-white">
+  <div class="container">
+    <span class="eyebrow">What MTSAi Does</span>
+    <h2>Three Roles. One Coherent System.</h2>
+    <div class="divider"></div>
+    <div class="grid-3" style="margin-top:44px;">
+      <div class="card">
+        <div class="icon-box icon-box-navy"><i class="ti ti-building" aria-hidden="true"></i></div>
+        <span class="tag tag-navy">Role 1</span>
+        <h3>Government Defines Policy</h3>
+        <p>City authorities set all pricing rules, exemptions, revenue allocations, and expansion decisions. MTSAi enforces what government decides — nothing more.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box"><i class="ti ti-layers-intersect" aria-hidden="true"></i></div>
+        <span class="tag tag-blue">Role 2</span>
+        <h3>MTSAi Provides Infrastructure</h3>
+        <p>We operate the technical platform — data processing, integration, reporting, and evaluation tools — as a neutral data processor under government direction.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box icon-box-teal"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+        <span class="tag tag-teal">Role 3</span>
+        <h3>Citizens Participate</h3>
+        <p>Residents register, view their participation, track rewards, and submit feedback through a city-branded app. Transparency is built in, not optional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: HOW IT WORKS -->
+<section class="section-light" id="how-it-works">
+  <div class="container">
+    <span class="eyebrow">How MTSAi Works</span>
+    <h2>The Operating Model</h2>
+    <div class="divider"></div>
+    <p style="max-width:600px;margin-bottom:48px;">A complete, end-to-end pathway from policy definition to public benefit — with transparent reporting at every stage.</p>
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="flow-num">1</div>
+        <span class="tag tag-navy" style="font-size:10px;">Policy</span>
+        <h3 style="font-size:15px;">City Sets Policy</h3>
+        <p style="font-size:13px;">Pricing rules, exemptions, reward rates, and revenue targets defined by government.</p>
+      </div>
+      <div class="flow-spacer"><div class="flow-spacer-line"></div></div>
+      <div class="flow-card">
+        <div class="flow-num flow-num-blue">2</div>
+        <span class="tag tag-blue" style="font-size:10px;">Platform</span>
+        <h3 style="font-size:15px;">MTSAi Platform</h3>
+        <p style="font-size:13px;">Data integration, tolling interoperability, rewards engine, analytics processing.</p>
+      </div>
+      <div class="flow-spacer"><div class="flow-spacer-line"></div></div>
+      <div class="flow-card">
+        <div class="flow-num flow-num-teal">3</div>
+        <span class="tag tag-teal" style="font-size:10px;">Interface</span>
+        <h3 style="font-size:15px;">City App</h3>
+        <p style="font-size:13px;">Government-branded app for registration, participation, and citizen communication.</p>
+      </div>
+      <div class="flow-spacer"><div class="flow-spacer-line"></div></div>
+      <div class="flow-card">
+        <div class="flow-num flow-num-teal">4</div>
+        <span class="tag tag-teal" style="font-size:10px;">Revenue</span>
+        <h3 style="font-size:15px;">Public Revenue</h3>
+        <p style="font-size:13px;">Road use charges flow into city-controlled accounts per government policy rules.</p>
+      </div>
+      <div class="flow-spacer"><div class="flow-spacer-line"></div></div>
+      <div class="flow-card">
+        <div class="flow-num flow-num-green">5</div>
+        <span class="tag tag-green" style="font-size:10px;">Rewards</span>
+        <h3 style="font-size:15px;">Citizen Rewards</h3>
+        <p style="font-size:13px;">Residents who reduce congestion trips receive credits and mobility benefits.</p>
+      </div>
+      <div class="flow-spacer"><div class="flow-spacer-line"></div></div>
+      <div class="flow-card flow-card-trust">
+        <div class="flow-num flow-num-dark">6</div>
+        <span class="tag tag-green" style="font-size:10px;">Governance</span>
+        <h3 style="font-size:15px;">Evaluation &amp; Reporting</h3>
+        <p style="font-size:13px;">Independent audit trails, public dashboards, and policy review support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: PROBLEM & OPPORTUNITY -->
+<section class="section-white">
+  <div class="container">
+    <span class="eyebrow">Problem &amp; Opportunity</span>
+    <h2>The Case Is Already Made by Traffic</h2>
+    <div class="divider"></div>
+    <div class="grid-2" style="margin-top:44px;align-items:start;">
+      <div class="card" style="background:var(--navy-dark);border-color:var(--navy-dark);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:14px;">TomTom Traffic Index 2025</div>
+        <div class="stat-large">74.4%</div>
+        <div class="stat-desc">Bengaluru ranked #2 most congested city globally</div>
+        <div class="stat-note">Average commuters spend 74.4% more time on roads due to congestion — translating to lost productivity, increased emissions, and equity gaps for daily workers who cannot choose when to travel.</div>
+      </div>
+      <div>
+        <div class="capacity-card">
+          <span class="tag tag-navy">Today's Reality</span>
+          <div class="capacity-row">
+            <div class="capacity-block capacity-block-today">
+              <div class="capacity-icon">🚗</div>
+              <div class="capacity-num">1</div>
+              <div class="capacity-label" style="color:var(--text-secondary);">person per vehicle</div>
+            </div>
+            <div style="font-size:22px;color:var(--border);flex-shrink:0;">→</div>
+            <div class="capacity-block capacity-block-potential">
+              <div class="capacity-icon">🚗</div>
+              <div class="capacity-num capacity-num-green">3+</div>
+              <div class="capacity-label" style="color:var(--green);font-weight:500;">capacity available</div>
+            </div>
+          </div>
+          <p style="font-size:14px;margin-top:14px;">Most vehicles carry only one person. The road infrastructure is built for more. Pricing can shift behaviour — if citizens see the benefit.</p>
+        </div>
+        <div class="card" style="background:var(--highlight);border-color:#C3D9F0;">
+          <h3 style="font-size:16px;color:var(--blue);">The Opportunity</h3>
+          <p style="font-size:14px;margin-top:8px;">Congestion pricing, paired with citizen rewards and transparent governance, can reduce peak-hour trips, generate public mobility funding, and earn public trust — if designed correctly from the start.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: WHY DIFFERENT -->
+<section class="section-light">
+  <div class="container">
+    <span class="eyebrow">Why MTSAi Is Different</span>
+    <h2>Beyond Traditional Congestion Pricing</h2>
+    <div class="divider"></div>
+    <p style="max-width:600px;margin-bottom:44px;">Congestion pricing has faced rejection in many cities due to equity concerns, opacity, and lack of public benefit. MTSAi is designed around those failures.</p>
+    <div class="compare-wrap">
+      <table class="compare-table" role="table">
+        <thead>
+          <tr>
+            <th class="th-label" scope="col">Dimension</th>
+            <th class="th-trad" scope="col">Traditional Approach</th>
+            <th class="th-mts" scope="col">MTSAi Approach</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-size:13px;font-weight:600;color:var(--text-secondary);">Public Acceptance</td>
+            <td><span class="check-no">Revenue opacity erodes trust</span></td>
+            <td><span class="check-yes"><i class="ti ti-check" aria-hidden="true"></i>Citizens see direct rewards</span></td>
+          </tr>
+          <tr>
+            <td style="font-size:13px;font-weight:600;color:var(--text-secondary);">Revenue Transparency</td>
+            <td><span class="check-no">Revenue enters general fund</span></td>
+            <td><span class="check-yes"><i class="ti ti-check" aria-hidden="true"></i>Public reporting on allocation</span></td>
+          </tr>
+          <tr>
+            <td style="font-size:13px;font-weight:600;color:var(--text-secondary);">Citizen Rewards</td>
+            <td><span class="check-no">No direct citizen benefit</span></td>
+            <td><span class="check-yes"><i class="ti ti-check" aria-hidden="true"></i>Rewards for reduced trips</span></td>
+          </tr>
+          <tr>
+            <td style="font-size:13px;font-weight:600;color:var(--text-secondary);">Government Control</td>
+            <td><span class="check-no">Often vendor-defined rules</span></td>
+            <td><span class="check-yes"><i class="ti ti-check" aria-hidden="true"></i>100% city-defined policy</span></td>
+          </tr>
+          <tr>
+            <td style="font-size:13px;font-weight:600;color:var(--text-secondary);">Equity Protection</td>
+            <td><span class="check-no">Low-income impact unaddressed</span></td>
+            <td><span class="check-yes"><i class="ti ti-check" aria-hidden="true"></i>Built-in exemption framework</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: REVENUE TO PUBLIC BENEFIT -->
+<section class="section-white">
+  <div class="container">
+    <span class="eyebrow">Revenue to Public Benefit</span>
+    <h2>Every Rupee Accounted For</h2>
+    <div class="divider"></div>
+    <p style="max-width:560px;margin-bottom:52px;">Road use charges flow through city-controlled revenue streams with mandatory public reporting — not into opaque government accounts.</p>
+    <div style="max-width:740px;margin:0 auto;" class="revenue-flow">
+      <div style="text-align:center;">
+        <div class="rev-node rev-node-navy">
+          <i class="ti ti-road" aria-hidden="true"></i> Road Use Charges
+        </div>
+      </div>
+      <div class="rev-arrow"></div>
+      <div style="text-align:center;">
+        <div class="rev-node rev-node-teal">
+          <i class="ti ti-building-bank" aria-hidden="true"></i> City-Controlled Revenue Account
+        </div>
+      </div>
+      <div class="rev-arrow"></div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary);text-align:center;margin-bottom:14px;width:100%;">Distribution Layer</div>
+      <div class="rev-split" style="width:100%;">
+        <div class="rev-split-node">
+          <i class="ti ti-award" style="font-size:24px;display:block;margin-bottom:6px;" aria-hidden="true"></i>
+          Citizen Rewards
+          <div class="rev-split-label">Direct to participants</div>
+        </div>
+        <div class="rev-split-node">
+          <i class="ti ti-shield-check" style="font-size:24px;display:block;margin-bottom:6px;" aria-hidden="true"></i>
+          Exemptions
+          <div class="rev-split-label">Policy-defined groups</div>
+        </div>
+        <div class="rev-split-node">
+          <i class="ti ti-bus" style="font-size:24px;display:block;margin-bottom:6px;" aria-hidden="true"></i>
+          Public Transport
+          <div class="rev-split-label">Transit improvements</div>
+        </div>
+        <div class="rev-split-node">
+          <i class="ti ti-map-pin" style="font-size:24px;display:block;margin-bottom:6px;" aria-hidden="true"></i>
+          Mobility Projects
+          <div class="rev-split-label">City infrastructure</div>
+        </div>
+      </div>
+      <div class="rev-arrow"></div>
+      <div style="text-align:center;">
+        <div class="rev-node rev-node-green">
+          <i class="ti ti-report-analytics" aria-hidden="true"></i> Public Reporting Dashboard
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: FAIRNESS & EQUITY -->
+<section class="section-trust" id="equity">
+  <div class="container">
+    <span class="eyebrow">Fairness &amp; Equity</span>
+    <h2>Protection Built Into the Policy Framework</h2>
+    <div class="divider divider-green"></div>
+    <p style="max-width:580px;margin-bottom:44px;">MTSAi's infrastructure supports government-defined protection categories. City authorities determine who qualifies — the platform enforces it consistently.</p>
+    <div class="grid-6">
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+        <div>
+          <h4>Low Income Users</h4>
+          <p>Sliding scale or full exemption based on city policy criteria</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+        <div>
+          <h4>Essential Workers</h4>
+          <p>Healthcare, sanitation, and emergency response categories</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-wheelchair" aria-hidden="true"></i></div>
+        <div>
+          <h4>Disabled Persons</h4>
+          <p>Linked to existing government disability registries</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-ambulance" aria-hidden="true"></i></div>
+        <div>
+          <h4>Emergency Services</h4>
+          <p>Automatic exclusion for authorised emergency vehicles</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-truck" aria-hidden="true"></i></div>
+        <div>
+          <h4>Commercial Operators</h4>
+          <p>Tiered rates for goods movement and logistics operations</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon"><i class="ti ti-file-certificate" aria-hidden="true"></i></div>
+        <div>
+          <h4>Special Policy Groups</h4>
+          <p>Configurable for additional city-defined categories</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: CITY APP -->
+<section class="section-white">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:80px;">
+      <div>
+        <span class="eyebrow">City-Branded App</span>
+        <h2>A Government Interface. Not a Consumer App.</h2>
+        <div class="divider"></div>
+        <p style="margin-bottom:32px;">The citizen-facing app is white-labelled under the city's brand. MTSAi has no presence on the screen. Government controls all messaging and communication.</p>
+        <div class="grid-2" style="gap:16px;">
+          <div class="card-sm">
+            <div class="icon-box icon-box-teal" style="width:36px;height:36px;font-size:16px;margin-bottom:10px;border-radius:10px;"><i class="ti ti-id-badge" aria-hidden="true"></i></div>
+            <h3 style="font-size:14px;margin-bottom:4px;">Register &amp; Verify</h3>
+            <p style="font-size:13px;">Linked to government ID systems for accurate eligibility</p>
+          </div>
+          <div class="card-sm">
+            <div class="icon-box" style="width:36px;height:36px;font-size:16px;margin-bottom:10px;border-radius:10px;"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+            <h3 style="font-size:14px;margin-bottom:4px;">Track Rewards</h3>
+            <p style="font-size:13px;">Real-time credits for off-peak and multimodal trips</p>
+          </div>
+          <div class="card-sm">
+            <div class="icon-box icon-box-navy" style="width:36px;height:36px;font-size:16px;margin-bottom:10px;border-radius:10px;"><i class="ti ti-history" aria-hidden="true"></i></div>
+            <h3 style="font-size:14px;margin-bottom:4px;">View History</h3>
+            <p style="font-size:13px;">Full trip and charge history accessible to the citizen</p>
+          </div>
+          <div class="card-sm">
+            <div class="icon-box icon-box-teal" style="width:36px;height:36px;font-size:16px;margin-bottom:10px;border-radius:10px;"><i class="ti ti-message-circle" aria-hidden="true"></i></div>
+            <h3 style="font-size:14px;margin-bottom:4px;">Submit Questions</h3>
+            <p style="font-size:13px;">Feedback and dispute resolution via government channels</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;">
+        <div class="app-mockup" role="img" aria-label="City mobility app mockup">
+          <div class="app-screen">
+            <div class="app-header">
+              <div class="app-header-eyebrow">Bengaluru Mobility</div>
+              <h4>My Mobility Account</h4>
+              <p>Registered Participant</p>
+            </div>
+            <div class="app-body">
+              <div class="app-balance">
+                <div>
+                  <div class="app-balance-label">Rewards Balance</div>
+                  <div class="app-balance-amount">₹ 1,240</div>
+                </div>
+                <i class="ti ti-award" style="font-size:30px;color:var(--blue);" aria-hidden="true"></i>
+              </div>
+              <div class="app-item">
+                <div class="app-item-icon"><i class="ti ti-map-route" aria-hidden="true"></i></div>
+                <div>
+                  <div class="app-item-label">This Month's Trips</div>
+                  <div class="app-item-sub">12 off-peak · 3 peak</div>
+                </div>
+                <div class="app-item-badge">+₹ 360</div>
+              </div>
+              <div class="app-item">
+                <div class="app-item-icon" style="background:var(--trust-bg);color:var(--green);"><i class="ti ti-file-description" aria-hidden="true"></i></div>
+                <div>
+                  <div class="app-item-label">Revenue Report</div>
+                  <div class="app-item-sub">June 2025 · Public</div>
+                </div>
+                <i class="ti ti-chevron-right" style="margin-left:auto;color:var(--text-secondary);font-size:14px;" aria-hidden="true"></i>
+              </div>
+              <div class="app-item">
+                <div class="app-item-icon" style="background:#E8EEF6;color:var(--navy);"><i class="ti ti-help-circle" aria-hidden="true"></i></div>
+                <div>
+                  <div class="app-item-label">Submit a Question</div>
+                  <div class="app-item-sub">Response in 48 hrs</div>
+                </div>
+                <i class="ti ti-chevron-right" style="margin-left:auto;color:var(--text-secondary);font-size:14px;" aria-hidden="true"></i>
+              </div>
+              <div class="app-item" style="margin-bottom:0;">
+                <div class="app-item-icon"><i class="ti ti-bell" aria-hidden="true"></i></div>
+                <div>
+                  <div class="app-item-label">Receive Updates</div>
+                  <div class="app-item-sub">Policy notifications on</div>
+                </div>
+                <i class="ti ti-chevron-right" style="margin-left:auto;color:var(--text-secondary);font-size:14px;" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: WHAT MTSAi IS NOT -->
+<section class="section-light">
+  <div class="container">
+    <span class="eyebrow">What MTSAi Is Not</span>
+    <h2>Clarity on Boundaries</h2>
+    <div class="divider"></div>
+    <p style="max-width:560px;margin-bottom:44px;">Understanding what MTSAi does not do is as important as understanding what it does. These limits are structural, not policy commitments.</p>
+    <div class="grid-2" style="gap:0;">
+      <div style="padding-right:40px;border-right:1px solid var(--border);">
+        <div class="not-list-item"><div class="not-check"><i class="ti ti-check" style="font-size:12px;" aria-hidden="true"></i></div><span>Not a ride-sharing or consumer mobility app</span></div>
+        <div class="not-list-item"><div class="not-check"><i class="ti ti-check" style="font-size:12px;" aria-hidden="true"></i></div><span>Not a surveillance or tracking platform</span></div>
+        <div class="not-list-item"><div class="not-check"><i class="ti ti-check" style="font-size:12px;" aria-hidden="true"></i></div><span>Does not set or recommend government policy</span></div>
+      </div>
+      <div style="padding-left:40px;">
+        <div class="not-list-item"><div class="not-check"><i class="ti ti-check" style="font-size:12px;" aria-hidden="true"></i></div><span>Does not replace or override public authority</span></div>
+        <div class="not-list-item"><div class="not-check"><i class="ti ti-check" style="font-size:12px;" aria-hidden="true"></i></div><span>Does not own or retain public mobility data</span></div>
+        <div class="not-list-item"><div class="not-check"><i class="ti ti-check" style="font-size:12px;" aria-hidden="true"></i></div><span>Does not operate citizen-facing services independently</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: GOVERNANCE -->
+<section class="section-white" id="governance">
+  <div class="container">
+    <span class="eyebrow">Government Control &amp; Data Governance</span>
+    <h2>Authority and Accountability, Defined</h2>
+    <div class="divider"></div>
+    <div class="grid-2" style="margin-top:44px;">
+      <div class="govcard">
+        <div class="gov-header">
+          <div class="gov-header-icon gov-header-icon-blue"><i class="ti ti-building" aria-hidden="true"></i></div>
+          <div>
+            <div class="gov-header-title">Policy Control</div>
+            <div class="gov-header-sub">City Government</div>
+          </div>
+        </div>
+        <div class="gov-item"><i class="ti ti-adjustments" style="color:var(--blue);font-size:16px;" aria-hidden="true"></i>Pricing rules &amp; thresholds</div>
+        <div class="gov-item"><i class="ti ti-shield" style="color:var(--blue);font-size:16px;" aria-hidden="true"></i>Exemption categories</div>
+        <div class="gov-item"><i class="ti ti-award" style="color:var(--blue);font-size:16px;" aria-hidden="true"></i>Reward programme design</div>
+        <div class="gov-item"><i class="ti ti-coins" style="color:var(--blue);font-size:16px;" aria-hidden="true"></i>Revenue allocation decisions</div>
+        <div class="gov-item"><i class="ti ti-map-2" style="color:var(--blue);font-size:16px;" aria-hidden="true"></i>Expansion &amp; zone decisions</div>
+      </div>
+      <div class="datacard">
+        <div class="gov-header">
+          <div class="gov-header-icon gov-header-icon-green"><i class="ti ti-database" aria-hidden="true"></i></div>
+          <div>
+            <div class="gov-header-title">Data Governance</div>
+            <div class="gov-header-sub gov-header-sub-green">Roles clearly defined</div>
+          </div>
+        </div>
+        <div class="data-item">
+          <div class="data-item-title">Government = Data Fiduciary</div>
+          <p>Owns and controls all citizen and mobility data. Sets retention, access, and sharing rules under applicable law.</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-title">MTSAi = Data Processor</div>
+          <p>Processes data only as instructed. No secondary use, no commercialisation, no profiling of citizens.</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-title">DPDP Act Aligned</div>
+          <p>Architecture designed for India's Digital Personal Data Protection Act requirements from the ground up.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11: EVALUATION PATHWAY -->
+<section class="section-light">
+  <div class="container">
+    <span class="eyebrow">Evaluation Pathway</span>
+    <h2>Built for Government Decision-Making</h2>
+    <div class="divider"></div>
+    <p style="max-width:580px;margin-bottom:48px;">MTSAi supports a staged evaluation process. Cities build confidence incrementally — each stage produces evidence that informs the next decision.</p>
+    <div class="eval-row">
+      <div class="eval-stage">
+        <div class="stage-num">Stage 01 · Assess</div>
+        <h3 style="font-size:17px;margin-bottom:10px;">Feasibility &amp; Readiness</h3>
+        <p style="font-size:14px;">Evaluate traffic data, policy environment, stakeholder landscape, and technical readiness for congestion pricing in this city context.</p>
+        <div class="decision-box">
+          <div class="decision-label">Decision Point</div>
+          <div class="decision-q">Is congestion pricing viable for this city?</div>
+        </div>
+      </div>
+      <div class="eval-arrow"><div class="eval-arrow-line"></div></div>
+      <div class="eval-stage eval-stage-highlight">
+        <div class="stage-num">Stage 02 · Pilot</div>
+        <h3 style="font-size:17px;margin-bottom:10px;">Controlled Deployment</h3>
+        <p style="font-size:14px;">Run a time-bounded pilot with selected corridors, equity safeguards, citizen participation, and independent evaluation framework.</p>
+        <div class="decision-box">
+          <div class="decision-label">Decision Point</div>
+          <div class="decision-q decision-q-white">Did the pilot achieve its policy objectives?</div>
+        </div>
+      </div>
+      <div class="eval-arrow"><div class="eval-arrow-line"></div></div>
+      <div class="eval-stage eval-stage-trust">
+        <div class="stage-num stage-num-green">Stage 03 · Scale</div>
+        <h3 style="font-size:17px;margin-bottom:10px;">City-Wide Rollout</h3>
+        <p style="font-size:14px;">Expand with a proven policy model, full equity framework, public reporting infrastructure, and ongoing evaluation support.</p>
+        <div class="decision-box">
+          <div class="decision-label">Decision Point</div>
+          <div class="decision-q decision-q-trust">What is the expansion and governance structure?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 12: COMPLIANCE -->
+<section class="section-white">
+  <div class="container">
+    <span class="eyebrow">Compliance &amp; Integration</span>
+    <h2>Infrastructure-Grade Readiness</h2>
+    <div class="divider"></div>
+    <div class="grid-6" style="margin-top:44px;">
+      <div class="compliance-card">
+        <div class="compliance-icon"><i class="ti ti-building-government" aria-hidden="true"></i></div>
+        <div>
+          <h4>Government Standards</h4>
+          <p>Aligned with public sector procurement and delivery norms</p>
+        </div>
+      </div>
+      <div class="compliance-card">
+        <div class="compliance-icon"><i class="ti ti-lock" aria-hidden="true"></i></div>
+        <div>
+          <h4>Security Practices</h4>
+          <p>End-to-end encryption, access controls, and penetration testing</p>
+        </div>
+      </div>
+      <div class="compliance-card">
+        <div class="compliance-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
+        <div>
+          <h4>DPDP Readiness</h4>
+          <p>Designed for India's Digital Personal Data Protection Act</p>
+        </div>
+      </div>
+      <div class="compliance-card">
+        <div class="compliance-icon compliance-icon-green"><i class="ti ti-server" aria-hidden="true"></i></div>
+        <div>
+          <h4>India-Hosted Deployment</h4>
+          <p>Data residency within India. No cross-border data transfer</p>
+        </div>
+      </div>
+      <div class="compliance-card">
+        <div class="compliance-icon compliance-icon-navy"><i class="ti ti-clipboard-list" aria-hidden="true"></i></div>
+        <div>
+          <h4>Audit Trails</h4>
+          <p>Immutable logs for every policy action and data operation</p>
+        </div>
+      </div>
+      <div class="compliance-card">
+        <div class="compliance-icon"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+        <div>
+          <h4>Payment &amp; Tolling Interoperability</h4>
+          <p>FASTag, UPI, and existing tolling infrastructure compatible</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 13: AUDIENCE PATHS -->
+<section class="section-light" id="for-cities">
+  <div class="container">
+    <span class="eyebrow">Audience Paths</span>
+    <h2>Find the Right Starting Point</h2>
+    <div class="divider"></div>
+    <div class="grid-4" style="margin-top:44px;">
+      <div class="audience-card">
+        <div class="icon-box icon-box-navy"><i class="ti ti-building" aria-hidden="true"></i></div>
+        <span class="tag tag-navy">For</span>
+        <h3>City Government</h3>
+        <p style="font-size:14px;">Understand the policy framework, governance model, and what city authority retains throughout the programme lifecycle.</p>
+        <a href="#" class="audience-cta">Policy overview <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="audience-card">
+        <div class="icon-box"><i class="ti ti-code" aria-hidden="true"></i></div>
+        <span class="tag tag-blue">For</span>
+        <h3>Technical Evaluator</h3>
+        <p style="font-size:14px;">Review the platform architecture, data model, integration approach, and security documentation in full.</p>
+        <a href="#" class="audience-cta">Platform architecture <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="audience-card">
+        <div class="icon-box icon-box-teal"><i class="ti ti-handshake" aria-hidden="true"></i></div>
+        <span class="tag tag-teal">For</span>
+        <h3>Strategic Partner</h3>
+        <p style="font-size:14px;">Explore partnership models for implementation, city advisory, or technology ecosystem integration opportunities.</p>
+        <a href="#" class="audience-cta">Partnership brief <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="audience-card">
+        <div class="icon-box icon-box-green"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <span class="tag tag-green">For</span>
+        <h3>Pilot Lead</h3>
+        <p style="font-size:14px;">Access the pilot programme documentation, evaluation framework, and city readiness assessment tools.</p>
+        <a href="#" class="audience-cta">Pilot documentation <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="footer-cta" id="briefing">
+  <div class="container">
+    <span class="footer-eyebrow">Evaluate With Confidence</span>
+    <h2 class="footer-h2">Ready to Evaluate Congestion Pricing Cities Can Defend and Citizens Can See Value In?</h2>
+    <p class="footer-sub">MTSAi is available for government briefings, technical evaluations, and pilot programme scoping. All engagements begin with a structured assessment, not a sales process.</p>
+    <div class="footer-btns">
+      <a href="#" class="btn-footer-primary">Request Government Briefing</a>
+      <a href="#" class="btn-footer-secondary">Review Platform Architecture</a>
+      <a href="#" class="btn-footer-tertiary">Download Pilot Framework</a>
+    </div>
+    <div class="footer-bar">
+      <div class="footer-logo">MTS<span>Ai</span></div>
+      <div class="footer-meta">Congestion Management &amp; Rewards Platform · India</div>
+      <div class="footer-meta">Government Infrastructure</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.card, .flow-card, .trust-card, .compliance-card, .audience-card, .eval-stage').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s, border-color 0.2s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
